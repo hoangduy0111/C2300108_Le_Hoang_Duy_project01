@@ -1,0 +1,65 @@
+/* client/src/assets/main.css (Đã được chỉnh sửa và hoàn chỉnh) */
+
+/* ---------------------------------------------------- */
+/* 1. THIẾT LẬP CƠ BẢN: Đảm bảo trang chiếm FULL HEIGHT & FULL WIDTH */
+/* ---------------------------------------------------- */
+
+/* Reset HTML và BODY */
+html,
+body {
+  height: 100%; /* Chiếm 100% chiều cao viewport */
+  width: 100%; /* Chiếm 100% chiều rộng viewport */
+  margin: 0; /* Xóa lề mặc định */
+  padding: 0; /* Xóa padding mặc định */
+  /* Ngăn chặn thanh cuộn ngang nếu có phần tử tràn ra ngoài */
+  overflow-x: hidden;
+  font-weight: normal;
+}
+
+/* ---------------------------------------------------- */
+/* 2. CHỈNH SỬA #app: Loại bỏ giới hạn max-width và grid layout */
+/* ---------------------------------------------------- */
+#app {
+  /* Loại bỏ max-width cố định */
+  max-width: none;
+  width: 100%; /* Đảm bảo #app chiếm 100% chiều rộng của body */
+  height: 100%; /* Đảm bảo #app chiếm 100% chiều cao của body */
+  margin: 0; /* Loại bỏ margin auto */
+  padding: 0; /* Loại bỏ padding mặc định 2rem */
+  font-weight: normal;
+}
+
+/* ---------------------------------------------------- */
+/* 3. STYLE CHO LINKS (Giữ nguyên hoặc chỉnh sửa) */
+/* ---------------------------------------------------- */
+a,
+.green {
+  text-decoration: none;
+  /* Giữ nguyên màu xanh mặc định của Vue/Vite nếu muốn */
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+/* ---------------------------------------------------- */
+/* 4. MEDIA QUERY: Loại bỏ các style grid mặc định */
+/* ---------------------------------------------------- */
+@media (min-width: 1024px) {
+  body {
+    /* Loại bỏ display: flex và place-items: center để body không căn giữa */
+    display: block;
+    place-items: unset;
+  }
+
+  #app {
+    /* Loại bỏ bố cục grid (grid-template-columns: 1fr 1fr) */
+    display: block;
+    padding: 0; /* Đảm bảo padding bằng 0 ngay cả trên desktop */
+  }
+}
